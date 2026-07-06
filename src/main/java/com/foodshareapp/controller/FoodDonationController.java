@@ -67,4 +67,20 @@ public class FoodDonationController {
 
         return "available_food";
     }
+    @GetMapping("/editFood/{id}")
+    public String editFood(@PathVariable Long id, Model model){
+
+        model.addAttribute("food",
+                foodDonationService.getFoodById(id));
+
+        return "edit_food";
+    }
+
+    @PostMapping("/updateFood")
+    public String updateFood(FoodDonation foodDonation){
+
+        foodDonationService.updateFood(foodDonation);
+
+        return "redirect:/allFood";
+    }
 }
